@@ -6,8 +6,10 @@
 
 ## Naive RL
 - Assumptions  
-  考虑如下的简单模型(设定): 我们希望agent学习在给定的reward下如何做出一个选择. $X$ 是所有可能的选择构成的(离散)空间; $R(x)$ 是事先给定的reward函数, 描述的是选择x的好坏; $p_\theta (x)$ 是一族由参数 $\theta()$ 参数化的 $X$ 上的概率分布, 描述agent做出选择x的概率, 称为policy. 学习的目标是在给定的概率分布族 $\{ p_\theta(x) \}_{\theta \in \Theta}$ 中找到一个最大化reward的概率分布, 也就是最大化reward的参数 $\theta$, 也就是如下的最优化问题
-  $$ \theta_0 = \argmax_{\theta \in \Theta} \mathbb{E}_{x ~ p_\theta} R(x). $$
+  考虑如下的简单模型(设定): 我们希望agent学习在给定的reward下如何做出一个选择. $X$ 是所有可能的选择构成的(离散)空间; $R(x)$ 是事先给定的reward函数, 描述的是选择x的好坏; $p_\theta (x)$ 是一族由参数 $\theta()$ 参数化的 $X$ 上的概率分布, 描述agent做出选择x的概率, 称为policy. 学习的目标是在给定的概率分布族 $\{ p_\theta(x) \}_{\theta \in \Theta}$ 中找到一个最大化reward的概率分布, 也就是最大化reward的参数 $\theta$, 也就是如下的最优化问题  
+  $$
+  \theta_0 = \argmax_{\theta \in \Theta} \mathbb{E}_{x ~ p_\theta} R(x).
+  $$
 
 - Optimization  
   下面来说明如何实际计算最大化参数. 假设 $p_\theta$ 关于 $\theta$ 是可导的, 并且暂时忽略 $p_\theta$ 和 $\theta$ 之间的具体依赖关系. 我们可以通过梯度上升来找到最大化参数maximizer:  
