@@ -10,8 +10,8 @@
   $$ \theta_0 = \argmax_{\theta \in \Theta} \mathbb{E}_{x ~ p_\theta} R(x). $$
 
 - Optimization  
-  下面来说明如何实际计算最大化参数. 假设 $p_\theta$ 关于 $\theta$ 是可导的, 并且暂时忽略 $p_\theta$ 和 $\theta$ 之间的具体依赖关系. 我们可以通过梯度上升来找到最大化参数maximizer: 
-  $$ \theta_{k + 1} = \theta_k + \alpha * \Delta \theta, $$
+  下面来说明如何实际计算最大化参数. 假设 $p_\theta$ 关于 $\theta$ 是可导的, 并且暂时忽略 $p_\theta$ 和 $\theta$ 之间的具体依赖关系. 我们可以通过梯度上升来找到最大化参数maximizer:  
+  $$ \theta_{k + 1} = \theta_k + \alpha * \Delta \theta, $$  
   $$ \Delta \theta = \nabla_\theta \mathbb{E}_{x ~ p_\theta} R(x) = \nabla_\theta \sum_{x \in X} R(x) p_\theta(x) = \sum_x R(x) p_\theta(x) * \nabla_\theta p_\theta(x) / p_\theta(x) = \mathbb_{x ~ p_\theta} (R(x) \nabla_\theta \ln(p_\theta(x))), $$
   其中 $\alpha$ 是学习步长learning rate. 
 
@@ -26,7 +26,7 @@
   Put all things together, we have a full undating procedure of this naive RL model.
 
 - Example  
-  $X = \{L, R\}$, agent可以选择向左走一步或向右走一步; $R(L) = 0, R(R) = 1$, 向左走不得分, 向右走得一分; $\{ p_\theta(x) ~ B(\theta) \}_{\theta \in [0,1]}$ 是一列 $X$ 上的Bernoulli概率分布, 并且 $p_\theta (R) = \theta, p_\theta (L) = 1 - \theta$. 我们的最优化问题是
+  $X = \{L, R\}$, agent可以选择向左走一步或向右走一步; $R(L) = 0, R(R) = 1$, 向左走不得分, 向右走得一分; $\{ p_\theta(x) ~ B(\theta) \}_{\theta \in [0,1]}$ 是一列 $X$ 上的Bernoulli概率分布, 并且 $p_\theta (R) = \theta, p_\theta (L) = 1 - \theta$. 我们的最优化问题是  
   $$ \theta_0 = \argmax_{\theta \in [0, 1]} \mathbb{E}_{x ~ p_\theta} R(x) = \argmax_{\theta \in [0, 1]} \theta = 1. $$
   从而最终agent学习到的reward $R(x)$ 下的最优策略为: 以概率1向右走一步. (聪明.)
 
@@ -44,19 +44,19 @@
   - Choice probability: $\{ \pi_\theta (x_n | \bar{s}_{n-1}) \}_{\theta \in \Theta}$ is a prescribed parameterized family of conditional probability distributions with unknown parameter, describing the tendency/inclination/preferance of making the n-th choice given the sequence of previous states $\bar{s}_{n-1}$. 
   - Reward: $R(\bar{s}_N, \bar{x}_N)$ is a real-valued reward function that we want to maximize. (In fact, maximize its expectation.) Reward有可能依赖于作出的选择, 例如做不同的选择要付出不同的代价的情况; reward也有可能不止依赖于最终状态 $s_N$, 而同样依赖于中间状态, 例如LLM生成完整句子的情况. 
 
-  Our final goal is to maximize the expectation of the reward: 
+  Our final goal is to maximize the expectation of the reward:  
   $$ \theta_0 = \argmax_{\theta \in \Theta} \mathbb_\theta R(\bar{s}_N, \bar{x}_N). $$
   (With a given initial state $s_0$.)
 
 - Reformulation of the problem, the advantage function  
-  The reward is a final/global reward, but we want a more local reward which allows us to do optimization step-by-step. By the conditional expectation, 
+  The reward is a final/global reward, but we want a more local reward which allows us to do optimization step-by-step. By the conditional expectation,  
   $$ \begin{align}
         \mathbb{E}_\theta R(\bar{s}_N, \bar{x}_N) &= \mathbb{E}_\theta \mathbb_{\theta, s_N} [R | s_N] \\
         &= \mathbb{E}_\theta \mathbb{E}_{\theta, s_N} \mathbb{E}_{\theta, s_N, x_N} [R | s_N, x_N] \\
         &= ...
      \end{align} $$
 
-  Plug in the transition probability and the choice probability, this is saying that
+  Plug in the transition probability and the choice probability, this is saying that  
   $$ \begin{align}
         \mathbb{E}_\theta R &= \sum_{\bar{s}_N, \bar{x}_N} R(\bar{s}_N, \bar{x}_N) * p(\bar{s}_N = (s_0, ..., s_N), \bar{x}_N = (x_1, ..., x_N) | s_0) \\
         &= \sum_{\bar{s}_{N-1}, \bar{x}_N} \left( \sum_{s_N} R * p(s_N | \bar{s}_{N-1}, x_N) \right) * p(\bar{s}_{N-1}, \bar{x}_N | s_0) \\
@@ -65,9 +65,9 @@
         &= 
      \end{align} $$
 
-  Let 
+  Let  
   $$ Q() := $$
-  and
+  and  
   $$ V() := $$ 
   (to be continued)
 
